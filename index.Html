@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="om">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bulchiinsa Magaalaa Bulee Horaa | Bule Hora City Administration</title>
+  <style>
+    :root {
+      --oromia-red: #b91c1c;
+      --oromia-red-dark: #991b1b;
+      --oromia-black: #0f172a;
+      --oromia-black-soft: #1e293b;
+      --oromia-white: #ffffff;
+      --bg-surface: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-soft: #e2e8f0;
+      --accent-green: #15803d;
+      --accent-gold: #b45309;
+      --radius: 12px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    .top-bar {
+      background-color: var(--oromia-black);
+      color: var(--oromia-white);
+      padding: 8px 20px;
+      font-size: 0.875rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 3px solid var(--oromia-red);
+    }
+
+    .top-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .offline-pill {
+      background-color: var(--oromia-red);
+      color: var(--oromia-white);
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .net-pill {
+      background-color: var(--accent-green);
+      color: var(--oromia-white);
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .net-pill.offline {
+      background-color: var(--accent-gold);
+    }
+
+    .lang-switch {
+      display: flex;
+      gap: 6px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      color: var(--oromia-white);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .lang-btn.active,
+    .lang-btn:hover {
+      background-color: var(--oromia-red);
+      border-color: var(--oromia-red);
+    }
+
+    header.site-header {
+      background-color: var(--oromia-white);
+      border-bottom: 1px solid var(--border-soft);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .emblem-box {
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--oromia-red);
+      background: var(--oromia-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .emblem-box img,
+    .emblem-box svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-title h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--oromia-black);
+      line-height: 1.2;
+    }
+
+    .brand-title p {
+      font-size: 0.85rem;
+      color: var(--oromia-red);
+      font-weight: 700;
+    }
+
+    nav.main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    nav.main-nav a {
+      text-decoration: none;
+      color: var(--oromia-black);
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 7px 12px;
+      border-radius: 8px;
+    }
+
+    nav.main-nav a:hover {
+      background-color: var(--oromia-red);
+      color: var(--oromia-white);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--oromia-black) 0%, var(--oromia-black-soft) 60%, var(--oromia-red-dark) 100%);
+      color: var(--oromia-white);
+      padding: 44px 20px;
+      border-bottom: 4px solid var(--oromia-red);
+    }
+
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero h2 {
+      font-size: 1.95rem;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      font-size: 1rem;
+      color: #e2e8f0;
+      margin-bottom: 20px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      background-color: var(--oromia-red);
+      color: var(--oromia-white);
+      border: none;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      font-size: 0.92rem;
+    }
+
+    .btn-secondary {
+      background-color: var(--oromia-white);
+      color: var(--oromia-black);
+      border: none;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      font-size: 0.92rem;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-left: 4px solid var(--oromia-red);
+      padding: 16px;
+      border-radius: var(--radius);
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 1.4rem;
+      color: var(--oromia-white);
+    }
+
+    .stat-card span {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 36px 20px;
+    }
+
+    section.section-block {
+      margin-bottom: 44px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border-soft);
+    }
+
+    .section-header h3 {
+      font-size: 1.45rem;
+      color: var(--oromia-black);
+    }
+
+    .section-header h3::after {
+      content: "";
+      display: block;
+      width: 56px;
+      height: 3px;
+      background-color: var(--oromia-red);
+      margin-top: 4px;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Mayor Message Box */
+    .mayor-box {
+      background-color: var(--oromia-white);
+      border: 1px solid var(--border-soft);
+      border-left: 5px solid var(--oromia-red);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .mayor-photo-stage {
+      width: 100%;
+      height: 250px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid var(--oromia-black);
+      background-color: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mayor-photo-stage img,
+    .mayor-photo-stage svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .mayor-quote {
+      font-style: italic;
+      color: var(--text-main);
+      background: #f8fafc;
+      padding: 14px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      margin: 12px 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background-color: var(--oromia-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-body {
+      padding: 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: #fef2f2;
+      color: var(--oromia-red);
+      border: 1px solid #fecaca;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+
+    .card h4 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+      color: var(--oromia-black);
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .visual-frame {
+      background-color: #f1f5f9;
+      border-bottom: 1px solid var(--border-soft);
+      padding: 12px;
+    }
+
+    .visual-stage {
+      width: 100%;
+      height: 200px;
+      border-radius: 8px;
+      overflow: hidden;
+      background-color: var(--oromia-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-soft);
+    }
+
+    .visual-stage img,
+    .visual-stage svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .visual-caption-bar {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+    }
+
+    .speak-btn {
+      background-color: var(--oromia-black);
+      color: var(--oromia-white);
+      border: none;
+      padding: 6px 11px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .speak-btn:hover {
+      background-color: var(--oromia-red);
+    }
+
+    .speech-output {
+      margin-top: 8px;
+      background-color: #fffbeb;
+      border-left: 3px solid var(--oromia-red);
+      padding: 8px 10px;
+      font-size: 0.82rem;
+      color: var(--oromia-black);
+      border-radius: 4px;
+      display: none;
+    }
+
+    .speech-output.active {
+      display: block;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .filter-btn {
+      background-color: var(--oromia-white);
+      color: var(--oromia-black);
+      border: 1px solid var(--border-soft);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background-color: var(--oromia-red);
+      color: var(--oromia-white);
+      border-color: var(--oromia-red);
+    }
+
+    .table-wrap {
+      background-color: var(--oromia-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th {
+      background-color: var(--oromia-black);
+      color: var(--oromia-white);
+      text-align: left;
+      padding: 12px 14px;
+      font-weight: 700;
+    }
+
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    footer {
+      background-color: var(--oromia-black);
+      color: #cbd5e1;
+      padding: 32px 20px;
+      border-top: 4px solid var(--oromia-red);
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 20px;
+      font-size: 0.88rem;
+    }
+
+    footer strong {
+      color: var(--oromia-white);
+      display: block;
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner,
+      .mayor-box,
+      .grid-3,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h2 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="top-bar-left">
+      <span class="offline-pill">100% OFFLINE</span>
+      <span class="net-pill" id="net-status">ONLINE</span>
+      <span id="top-region-label">Mootummaa Naannoo Oromiyaa • Godina Gujii Lixaa</span>
+    </div>
+    <div class="lang-switch">
+      <button type="button" class="lang-btn active" id="btn-om" onclick="setLanguage('om')">Afaan Oromoo</button>
+      <button type="button" class="lang-btn" id="btn-en" onclick="setLanguage('en')">English</button>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-lockup">
+        <div class="emblem-box" id="header-emblem" aria-hidden="true">
+          <img src="./photos/logo-oromia.jpg" alt="Mallattoo Oromiyaa" onerror="renderEmblemFallback()" />
+        </div>
+        <div class="brand-title">
+          <h1 id="site-title">Bulchiinsa Magaalaa Bulee Horaa</h1>
+          <p id="site-subtitle">Tajaajila Uummataa, Misoomaa fi Odeeffannoo</p>
+        </div>
+      </div>
+
+      <nav class="main-nav">
+        <a href="#mayor-message" id="nav-mayor">Ergaa Kantiibaa</a>
+        <a href="#services" id="nav-services">Tajaajila</a>
+        <a href="#news-elections" id="nav-news">Oduu &amp; Filannoo</a>
+        <a href="#visuals" id="nav-visuals">Fakki Dubbisu</a>
+        <a href="#coffee-culture" id="nav-culture">Buna &amp; Aadaa</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <h2 id="hero-title">Magaalaa Bulee Horaa: Guddina, Tajaajila Si'ataa fi Walitti Dhufeenya Uummataa</h2>
+        <p id="hero-desc">
+          Portaalii odeeffannoo fi tajaajila bulchiinsa magaalaa kan interneetii malee hojjetu. Suuraa dhugaa Magaalaa Bulee Horaa, ergaa kantiibaa, buufataalee filannoo, buna Gujii fi aadaa Oromoo of keessatti qabata.
+        </p>
+        <div class="hero-actions">
+          <a href="#mayor-message" class="btn-primary" id="hero-btn-1">Ergaa Kantiibaa Dubbisi</a>
+          <a href="#visuals" class="btn-secondary" id="hero-btn-2">Fakki Dubbisu Ilaali</a>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-card">
+          <strong>100%</strong>
+          <span id="stat-1">Offline Hojjeta</span>
+        </div>
+        <div class="stat-card">
+          <strong>2</strong>
+          <span id="stat-2">Afaan (Afaan Oromoo / EN)</span>
+        </div>
+        <div class="stat-card">
+          <strong>Gujii</strong>
+          <span id="stat-3">Handhuura Buna Arabiikaa</span>
+        </div>
+        <div class="stat-card">
+          <strong>Gadaa</strong>
+          <span id="stat-4">Duudhaa fi Nagaa Uummataa</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+
+    <!-- Mayor's Message Section -->
+    <section id="mayor-message" class="section-block">
+      <div class="section-header">
+        <h3 id="sec-mayor-title">Ergaa Kantiibaa Magaalaa Bulee Horaa</h3>
+        <span class="section-sub" id="sec-mayor-sub">Waajjira Bulchiinsa Magaalaa Bulee Horaa</span>
+      </div>
+
+      <div class="mayor-box">
+        <div class="mayor-photo-stage" id="mayor-stage">
+          <img src="./photos/mayor.jpg" alt="Kantiibaa Magaalaa Bulee Horaa" onerror="renderMayorFallback()" />
+        </div>
+        <div>
+          <span class="badge" id="mayor-badge">Ergaa Hoggansaa</span>
+          <h4 id="mayor-heading">Tajaajila Uummataa Ifaa, Si'ataa fi Misooma Magaalaaf</h4>
+          <blockquote class="mayor-quote" id="mayor-quote">
+            "Magaalaan Bulee Horaa magaalaa qulqulluu, nagaan ishee eegamee fi misoomni bu'uuraa keessatti babal'atu akka taatuuf hawaasa keenya waliin cimsinee hojjenna. Tajaajilli uummataa hunduu haqa, iftoominaa fi saffisaan ni kennama."
+          </blockquote>
+          <p id="mayor-note">
+            Hojiiwwan misooma daandii, dhangala'aa roobaa, qulqullina naannoo fi tajaajila gandaa cimsuun lammiilee hundaa wal-qixa tajaajiluun kaayyoo bulchiinsa keenyaa ti.
+          </p>
+          <button type="button" class="speak-btn" onclick="speakMayor()">🔊 <span id="mayor-speak-label">Ergaa Kantiibaa Dubbisi</span></button>
+          <div class="speech-output" id="speech-mayor"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="section-block">
+      <div class="section-header">
+        <h3 id="sec-services-title">Tajaajilawwan Bulchiinsa Magaalaa</h3>
+        <span class="section-sub" id="sec-services-sub">Tajaajila uummataaf kennaman kanneen bu'uuraa</span>
+      </div>
+      <div class="grid-3" id="services-grid"></div>
+    </section>
+
+    <!-- News, Elections & Municipal Works -->
+    <section id="news-elections" class="section-block">
+      <div class="section-header">
+        <h3 id="sec-news-title">Oduu, Filannoo fi Hojiiwwan Magaalaa</h3>
+        <span class="section-sub" id="sec-news-sub">Bakka filannoo, hojii misoomaa fi beeksisa bulchiinsaa</span>
+      </div>
+
+      <div class="filter-bar">
+        <button type="button" class="filter-btn active" onclick="filterUpdates('all', this)" id="filter-all">Hunda</button>
+        <button type="button" class="filter-btn" onclick="filterUpdates('election', this)" id="filter-election">Bakka Filannoo</button>
+        <button type="button" class="filter-btn" onclick="filterUpdates('works', this)" id="filter-works">Hojii Magaalaa</button>
+        <button type="button" class="filter-btn" onclick="filterUpdates('news', this)" id="filter-news">Oduu &amp; Beeksisa</button>
+      </div>
+
+      <div class="grid-3" id="updates-grid"></div>
+
+      <div class="table-wrap" style="margin-top: 22px;">
+        <table>
+          <thead>
+            <tr>
+              <th id="th-station">Buufata / Bakka</th>
+              <th id="th-zone">Ganda / Kutaa Magaalaa</th>
+              <th id="th-type">Gosa Tajaajilaa</th>
+              <th id="th-status">Haala</th>
+            </tr>
+          </thead>
+          <tbody id="polling-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Fakki Akka Dubbisu -->
+    <section id="visuals" class="section-block">
+      <div class="section-header">
+        <h3 id="sec-visuals-title">Fakki Akka Dubbisu (Speaking Visuals)</h3>
+        <span class="section-sub" id="sec-visuals-sub">Suuraa dhugaa ./photos/ keessa jiru yookaan fakkii offline dubbisi</span>
+      </div>
+      <div class="grid-3" id="visuals-grid"></div>
+    </section>
+
+    <!-- Guji Coffee & Culture -->
+    <section id="coffee-culture" class="section-block">
+      <div class="section-header">
+        <h3 id="sec-culture-title">Buna Gujii fi Aadaa Oromoo</h3>
+        <span class="section-sub" id="sec-culture-sub">Qabeenya uumamaa, sirna Gadaa fi duudhaa Bulee Horaa</span>
+      </div>
+      <div class="grid-2" id="culture-grid"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong id="footer-org">Bulchiinsa Magaalaa Bulee Horaa</strong>
+        <p id="footer-loc">Magaalaa Bulee Horaa, Godina Gujii Lixaa, Naannoo Oromiyaa</p>
+      </div>
+      <div>
+        <strong id="footer-mode">Haala Hojii Faayilaa</strong>
+        <p id="footer-desc">100% Offline HTML • Suuraa ./photos/ fi SVG dubbisu ni qaba</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let currentLang = "om";
+
+    const i18n = {
+      om: {
+        topRegion: "Mootummaa Naannoo Oromiyaa • Godina Gujii Lixaa",
+        siteTitle: "Bulchiinsa Magaalaa Bulee Horaa",
+        siteSubtitle: "Tajaajila Uummataa, Misoomaa fi Odeeffannoo",
+        navMayor: "Ergaa Kantiibaa",
+        navServices: "Tajaajila",
+        navNews: "Oduu & Filannoo",
+        navVisuals: "Fakki Dubbisu",
+        navCulture: "Buna & Aadaa",
+        heroTitle: "Magaalaa Bulee Horaa: Guddina, Tajaajila Si'ataa fi Walitti Dhufeenya Uummataa",
+        heroDesc: "Portaalii odeeffannoo fi tajaajila bulchiinsa magaalaa kan interneetii malee hojjetu. Suuraa dhugaa Magaalaa Bulee Horaa, ergaa kantiibaa, buufataalee filannoo, buna Gujii fi aadaa Oromoo of keessatti qabata.",
+        heroBtn1: "Ergaa Kantiibaa Dubbisi",
+        heroBtn2: "Fakki Dubbisu Ilaali",
+        stat1: "Offline Hojjeta",
+        stat2: "Afaan (Afaan Oromoo / EN)",
+        stat3: "Handhuura Buna Arabiikaa",
+        stat4: "Duudhaa fi Nagaa Uummataa",
+        secMayorTitle: "Ergaa Kantiibaa Magaalaa Bulee Horaa",
+        secMayorSub: "Waajjira Bulchiinsa Magaalaa Bulee Horaa",
+        mayorBadge: "Ergaa Hoggansaa",
+        mayorHeading: "Tajaajila Uummataa Ifaa, Si'ataa fi Misooma Magaalaaf",
+        mayorQuote: "\"Magaalaan Bulee Horaa magaalaa qulqulluu, nagaan ishee eegamee fi misoomni bu'uuraa keessatti babal'atu akka taatuuf hawaasa keenya waliin cimsinee hojjenna. Tajaajilli uummataa hunduu haqa, iftoominaa fi saffisaan ni kennama.\"",
+        mayorNote: "Hojiiwwan misooma daandii, dhangala'aa roobaa, qulqullina naannoo fi tajaajila gandaa cimsuun lammiilee hundaa wal-qixa tajaajiluun kaayyoo bulchiinsa keenyaa ti.",
+        mayorSpeakLabel: "Ergaa Kantiibaa Dubbisi",
+        secServicesTitle: "Tajaajilawwan Bulchiinsa Magaalaa",
+        secServicesSub: "Tajaajila uummataaf kennaman kanneen bu'uuraa",
+        secNewsTitle: "Oduu, Filannoo fi Hojiiwwan Magaalaa",
+        secNewsSub: "Bakka filannoo, hojii misoomaa fi beeksisa bulchiinsaa",
+        filterAll: "Hunda",
+        filterElection: "Bakka Filannoo",
+        filterWorks: "Hojii Magaalaa",
+        filterNews: "Oduu & Beeksisa",
+        thStation: "Buufata / Bakka",
+        thZone: "Ganda / Kutaa Magaalaa",
+        thType: "Gosa Tajaajilaa",
+        thStatus: "Haala",
+        secVisualsTitle: "Fakki Akka Dubbisu (Speaking Visuals)",
+        secVisualsSub: "Suuraa dhugaa ./photos/ keessa jiru yookaan fakkii offline dubbisi",
+        secCultureTitle: "Buna Gujii fi Aadaa Oromoo",
+        secCultureSub: "Qabeenya uumamaa, sirna Gadaa fi duudhaa Bulee Horaa",
+        footerOrg: "Bulchiinsa Magaalaa Bulee Horaa",
+        footerLoc: "Magaalaa Bulee Horaa, Godina Gujii Lixaa, Naannoo Oromiyaa",
+        footerMode: "Haala Hojii Faayilaa",
+        footerDesc: "100% Offline HTML • Suuraa ./photos/ fi SVG dubbisu ni qaba",
+        speakBtn: "Dubbisi"
+      },
+      en: {
+        topRegion: "Oromia Regional State • West Guji Zone",
+        siteTitle: "Bule Hora City Administration",
+        siteSubtitle: "Public Services, Development & Civic Information",
+        navMayor: "Mayor's Message",
+        navServices: "Services",
+        navNews: "News & Elections",
+        navVisuals: "Speaking Visuals",
+        navCulture: "Coffee & Culture",
+        heroTitle: "Bule Hora City: Growth, Responsive Service & Citizen Engagement",
+        heroDesc: "An offline-capable municipal information and service portal featuring real Bule Hora visuals, the mayor's message, polling stations, Guji coffee, and Oromo heritage.",
+        heroBtn1: "Read Mayor's Message",
+        heroBtn2: "View Speaking Visuals",
+        stat1: "Works Offline",
+        stat2: "Languages (Afaan Oromoo / EN)",
+        stat3: "Guji Arabica Coffee Hub",
+        stat4: "Gadaa Peace & Heritage",
+        secMayorTitle: "Message from the Mayor of Bule Hora City",
+        secMayorSub: "Office of Bule Hora City Administration",
+        mayorBadge: "Leadership Message",
+        mayorHeading: "Transparent, Responsive Public Service & Urban Growth",
+        mayorQuote: "\"Together with our community, we are working diligently so Bule Hora remains a clean, peaceful city with expanding infrastructure, delivering public services fairly, transparently, and promptly.\"",
+        mayorNote: "Strengthening road works, drainage, environmental cleanliness, and kebele-level services ensures equitable delivery for every resident.",
+        mayorSpeakLabel: "Read Mayor's Message",
+        secServicesTitle: "Municipal Services",
+        secServicesSub: "Core public services for residents and businesses",
+        secNewsTitle: "News, Elections & Municipal Works",
+        secNewsSub: "Polling locations, public works, and administration notices",
+        filterAll: "All",
+        filterElection: "Polling Stations",
+        filterWorks: "City Works",
+        filterNews: "News & Notices",
+        thStation: "Station / Site",
+        thZone: "Kebele / District",
+        thType: "Category",
+        thStatus: "Status",
+        secVisualsTitle: "Speaking Visuals (Fakki Akka Dubbisu)",
+        secVisualsSub: "Read local ./photos/ images or built-in offline SVG fallbacks",
+        secCultureTitle: "Guji Coffee & Oromo Culture",
+        secCultureSub: "Natural heritage, Gadaa traditions, and Bule Hora identity",
+        footerOrg: "Bule Hora City Administration",
+        footerLoc: "Bule Hora Town, West Guji Zone, Oromia Region",
+        footerMode: "File Mode",
+        footerDesc: "100% Offline HTML • Supports ./photos/ and speaking SVG fallbacks",
+        speakBtn: "Read Aloud"
+      }
+    };
+
+    const servicesData = [
+      {
+        badgeOm: "Galmee & Ragaa",
+        badgeEn: "Civil Registry",
+        titleOm: "Ragaa Dhalootaa, Gaa'ilaa fi Jireenyaa",
+        titleEn: "Vital & Residence Registration",
+        descOm: "Galmee ragaa bu'uuraa, waraqaa eenyummaa gandaa fi mirkaneessa jireenyaa saffisaa uummataaf kennuu.",
+        descEn: "Issuing civil registration records, local residence IDs, and community verification services."
+      },
+      {
+        badgeOm: "Misooma Lafaa",
+        badgeEn: "Land & Cadastre",
+        titleOm: "Pilaanii Magaalaa fi Tajaajila Lafaa",
+        titleEn: "Urban Plan & Land Services",
+        descOm: "Odeeffannoo kaartaa magaalaa, eegumsa daangaa lafaa fi hayyama ijaarsaa seera qabeessa.",
+        descEn: "Urban zoning guidance, land parcel administration, and structured building permit workflows."
+      },
+      {
+        badgeOm: "Daldala & Invastimantii",
+        badgeEn: "Trade & Investment",
+        titleOm: "Hayyama Daldalaa fi Deeggarsa Hojii",
+        titleEn: "Business Licensing & Enterprise",
+        descOm: "Haaromsa hayyama daldalaa, tajaajila gabaa fi haala mijataa invastimantii magaalaa keessatti mijeessuu.",
+        descEn: "Business license renewals, market facilitation, and local investment support in Bule Hora."
+      }
+    ];
+
+    const updatesData = [
+      {
+        category: "election",
+        badgeOm: "Bakka Filannoo",
+        badgeEn: "Polling Station",
+        titleOm: "Buufata Filannoo Giddugaleessa Magaalaa",
+        titleEn: "Central Town Polling Station",
+        descOm: "Bakka galmee filattootaa fi sagalee kennuu kan uummata naannoo giddugaleessaa Bulee Horaa tajaajilu.",
+        descEn: "Voter registration and voting point serving central Bule Hora residents."
+      },
+      {
+        category: "works",
+        badgeOm: "Hojii Magaalaa",
+        badgeEn: "Municipal Works",
+        titleOm: "Suphaa Daandii, Bo'oo Bishaanii fi Ibsaa",
+        titleEn: "Road Drainage, Walkways & Lighting",
+        descOm: "Hojii dhangala'aa roobaa to'achuu, suphaa daandii keessoo fi ifa magaalaa fooyyessuu.",
+        descEn: "Drainage improvements, local road maintenance, and street lighting upgrades."
+      },
+      {
+        category: "news",
+        badgeOm: "Oduu & Beeksisa",
+        badgeEn: "News & Notice",
+        titleOm: "Qulqullina Magaalaa fi Walgahii Uummataa",
+        titleEn: "City Sanitation & Public Forum",
+        descOm: "Duula qulqullina naannoo, eegumsa bosonaa fi walgahii marii uummataa fi bulchiinsaa.",
+        descEn: "Neighborhood cleanup drives, green space care, and citizen-administration consultations."
+      }
+    ];
+
+    const pollingRows = [
+      {
+        stationOm: "Buufata Filannoo 01 (Giddugaleessa)",
+        stationEn: "Polling Station 01 (Central)",
+        zoneOm: "Ganda Giddugaleessaa",
+        zoneEn: "Central Kebele",
+        typeOm: "Filannoo & Galmee",
+        typeEn: "Voting & Registration",
+        statusOm: "Qophaa'aa",
+        statusEn: "Ready"
+      },
+      {
+        stationOm: "Buufata Filannoo 02 (Bulee Horaa)",
+        stationEn: "Polling Station 02 (Bule Hora)",
+        zoneOm: "Ganda Misoomaa",
+        zoneEn: "Development Kebele",
+        typeOm: "Filannoo & Galmee",
+        typeEn: "Voting & Registration",
+        statusOm: "Qophaa'aa",
+        statusEn: "Ready"
+      },
+      {
+        stationOm: "Misooma Daandii, Ibsaa & Bo'oo",
+        stationEn: "Road, Lighting & Drainage Works",
+        zoneOm: "Magaalaa Bulee Horaa",
+        zoneEn: "Bule Hora Town",
+        typeOm: "Hojii Misooma Magaalaa",
+        typeEn: "Municipal Works",
+        statusOm: "Hojjetamaa Jira",
+        statusEn: "In Progress"
+      }
+    ];
+
+    const visualsData = [
+      {
+        id: "vis-night",
+        photoSrc: "./photos/bule-hora-night.jpg",
+        titleOm: "Magaalaa Bulee Horaa Halkanii",
+        titleEn: "Bule Hora Night Boulevard",
+        speechOm: "Fakkiin kun daandii ifaa fi giddugala Magaalaa Bulee Horaa halkanii ni agarsiisa; nageenya, ifa magaalaa fi sochii uummataa ni ibsa.",
+        speechEn: "This speaking visual shows Bule Hora's illuminated main avenue and roundabout at night, highlighting city lighting and civic activity.",
+        svgMarkup: `
+          <svg viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
+            <rect width="360" height="200" fill="#0f172a" />
+            <polygon points="150,200 210,200 185,55 175,55" fill="#1e293b" />
+            <line x1="180" y1="55" x2="180" y2="200" stroke="#f8fafc" stroke-width="2" stroke-dasharray="8 8" />
+            <circle cx="180" cy="155" r="24" fill="#b91c1c" stroke="#ffffff" stroke-width="3" />
+            <text x="180" y="34" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">BULEE HORAA • HALKAN</text>
+          </svg>
+        `
+      },
+      {
+        id: "vis-roundabout",
+        photoSrc: "./photos/bule-hora-roundabout.jpg",
+        titleOm: "Giddugala Magaalaa & Daandii",
+        titleEn: "Central Roundabout & Corridor",
+        speechOm: "Fakkiin kun giddugala Magaalaa Bulee Horaa fi wal-quunnamtii daandiiwwan magaalaa ni agarsiisa.",
+        speechEn: "This speaking visual displays Bule Hora's central roundabout and urban road network.",
+        svgMarkup: `
+          <svg viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
+            <rect width="360" height="200" fill="#f1f5f9" />
+            <rect x="0" y="82" width="360" height="36" fill="#0f172a" />
+            <rect x="162" y="0" width="36" height="200" fill="#0f172a" />
+            <circle cx="180" cy="100" r="34" fill="#ffffff" stroke="#b91c1c" stroke-width="5" />
+            <circle cx="180" cy="100" r="14" fill="#b91c1c" />
+          </svg>
+        `
+      },
+      {
+        id: "vis-building",
+        photoSrc: "./photos/bule-hora-building.jpg",
+        titleOm: "Ijaarsa Misoomaa & Tajaajila",
+        titleEn: "Civic Infrastructure & Facilities",
+        speechOm: "Fakkiin kun guddina ijaarsaa fi misooma bu'uuraa Magaalaa Bulee Horaa agarsiisa.",
+        speechEn: "This speaking visual highlights architectural and municipal infrastructure development in Bule Hora.",
+        svgMarkup: `
+          <svg viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
+            <rect width="360" height="200" fill="#f8fafc" />
+            <rect x="55" y="45" width="250" height="115" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="3" />
+            <polygon points="55,45 180,22 305,45" fill="#b91c1c" />
+            <rect x="155" y="105" width="50" height="55" fill="#0f172a" />
+          </svg>
+        `
+      }
+    ];
+
+    const cultureData = [
+      {
+        badgeOm: "Buna Gujii",
+        badgeEn: "Guji Coffee",
+        titleOm: "Handhuura Buna Qulqullina Olaanaa Qabu",
+        titleEn: "Renowned Highland Arabica Origin",
+        descOm: "Godinni Gujii Lixaa fi Magaalaan Bulee Horaa buna arabiikaa urgooftuu fi addunyaarratti beekamaa ta'een ni beekamu.",
+        descEn: "West Guji and Bule Hora are celebrated for aromatic, high-elevation Arabica coffee known across global markets."
+      },
+      {
+        badgeOm: "Aadaa & Sirna Gadaa",
+        badgeEn: "Culture & Gadaa",
+        titleOm: "Nagaa, Araaraa fi Duudhaa Oromoo",
+        titleEn: "Peace, Harmony & Oromo Tradition",
+        descOm: "Sirni Gadaa, wal-danda'uu fi kabaja uummataa bu'uura walitti dhufeenya hawaasa Bulee Horaa ti.",
+        descEn: "Gadaa values, mutual respect, and community harmony anchor civic life in Bule Hora."
+      }
+    ];
+
+    function renderEmblemFallback() {
+      const box = document.getElementById("header-emblem");
+      if (!box) return;
+      box.innerHTML = `
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="47" fill="#0f172a" stroke="#b91c1c" stroke-width="4" />
+          <circle cx="50" cy="50" r="38" fill="#ffffff" />
+          <path d="M50 24 C36 24, 27 34, 27 47 C27 56, 33 63, 43 65 L43 76 L57 76 L57 65 C67 63, 73 56, 73 47 C73 34, 64 24, 50 24 Z" fill="#15803d" />
+          <circle cx="50" cy="45" r="8" fill="#b91c1c" />
+        </svg>
+      `;
+    }
+
+    function renderMayorFallback() {
+      const stage = document.getElementById("mayor-stage");
+      if (!stage) return;
+      stage.innerHTML = `
+        <svg viewBox="0 0 240 250" xmlns="http://www.w3.org/2000/svg">
+          <rect width="240" height="250" fill="#f1f5f9" />
+          <circle cx="120" cy="88" r="40" fill="#0f172a" />
+          <path d="M50 218 C50 164, 190 164, 190 218 Z" fill="#b91c1c" />
+          <text x="120" y="238" fill="#0f172a" font-size="12" font-weight="bold" text-anchor="middle">KANTIIBAA • BULEE HORAA</text>
+        </svg>
+      `;
+    }
+
+    function speakMayor() {
+      const text = currentLang === "om"
+        ? i18n.om.mayorQuote + " " + i18n.om.mayorNote
+        : i18n.en.mayorQuote + " " + i18n.en.mayorNote;
+      const box = document.getElementById("speech-mayor");
+      if (box) {
+        box.textContent = text;
+        box.classList.add("active");
+      }
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = currentLang === "om" ? "om-ET" : "en-US";
+        window.speechSynthesis.speak(utter);
+      }
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.getElementById("btn-om").classList.toggle("active", lang === "om");
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+
+      const t = i18n[lang];
+      document.getElementById("top-region-label").textContent = t.topRegion;
+      document.getElementById("site-title").textContent = t.siteTitle;
+      document.getElementById("site-subtitle").textContent = t.siteSubtitle;
+      document.getElementById("nav-mayor").textContent = t.navMayor;
+      document.getElementById("nav-services").textContent = t.navServices;
+      document.getElementById("nav-news").textContent = t.navNews;
+      document.getElementById("nav-visuals").textContent = t.navVisuals;
+      document.getElementById("nav-culture").textContent = t.navCulture;
+      document.getElementById("hero-title").textContent = t.heroTitle;
+      document.getElementById("hero-desc").textContent = t.heroDesc;
+      document.getElementById("hero-btn-1").textContent = t.heroBtn1;
+      document.getElementById("hero-btn-2").textContent = t.heroBtn2;
+      document.getElementById("stat-1").textContent = t.stat1;
+      document.getElementById("stat-2").textContent = t.stat2;
+      document.getElementById("stat-3").textContent = t.stat3;
+      document.getElementById("stat-4").textContent = t.stat4;
+      document.getElementById("sec-mayor-title").textContent = t.secMayorTitle;
+      document.getElementById("sec-mayor-sub").textContent = t.secMayorSub;
+      document.getElementById("mayor-badge").textContent = t.mayorBadge;
+      document.getElementById("mayor-heading").textContent = t.mayorHeading;
+      document.getElementById("mayor-quote").textContent = t.mayorQuote;
+      document.getElementById("mayor-note").textContent = t.mayorNote;
+      document.getElementById("mayor-speak-label").textContent = t.mayorSpeakLabel;
+      document.getElementById("sec-services-title").textContent = t.secServicesTitle;
+      document.getElementById("sec-services-sub").textContent = t.secServicesSub;
+      document.getElementById("sec-news-title").textContent = t.secNewsTitle;
+      document.getElementById("sec-news-sub").textContent = t.secNewsSub;
+      document.getElementById("filter-all").textContent = t.filterAll;
+      document.getElementById("filter-election").textContent = t.filterElection;
+      document.getElementById("filter-works").textContent = t.filterWorks;
+      document.getElementById("filter-news").textContent = t.filterNews;
+      document.getElementById("th-station").textContent = t.thStation;
+      document.getElementById("th-zone").textContent = t.thZone;
+      document.getElementById("th-type").textContent = t.thType;
+      document.getElementById("th-status").textContent = t.thStatus;
+      document.getElementById("sec-visuals-title").textContent = t.secVisualsTitle;
+      document.getElementById("sec-visuals-sub").textContent = t.secVisualsSub;
+      document.getElementById("sec-culture-title").textContent = t.secCultureTitle;
+      document.getElementById("sec-culture-sub").textContent = t.secCultureSub;
+      document.getElementById("footer-org").textContent = t.footerOrg;
+      document.getElementById("footer-loc").textContent = t.footerLoc;
+      document.getElementById("footer-mode").textContent = t.footerMode;
+      document.getElementById("footer-desc").textContent = t.footerDesc;
+
+      updateNetworkPill();
+      renderAll();
+    }
+
+    function renderServices() {
+      const container = document.getElementById("services-grid");
+      container.innerHTML = servicesData.map(item => `
+        <article class="card">
+          <div class="card-body">
+            <div>
+              <span class="badge">${currentLang === "om" ? item.badgeOm : item.badgeEn}</span>
+              <h4>${currentLang === "om" ? item.titleOm : item.titleEn}</h4>
+              <p>${currentLang === "om" ? item.descOm : item.descEn}</p>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderUpdates(filter = "all") {
+      const container = document.getElementById("updates-grid");
+      const filtered = filter === "all" ? updatesData : updatesData.filter(u => u.category === filter);
+      container.innerHTML = filtered.map(item => `
+        <article class="card">
+          <div class="card-body">
+            <div>
+              <span class="badge">${currentLang === "om" ? item.badgeOm : item.badgeEn}</span>
+              <h4>${currentLang === "om" ? item.titleOm : item.titleEn}</h4>
+              <p>${currentLang === "om" ? item.descOm : item.descEn}</p>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      const tbody = document.getElementById("polling-table-body");
+      tbody.innerHTML = pollingRows.map(row => `
+        <tr>
+          <td><strong>${currentLang === "om" ? row.stationOm : row.stationEn}</strong></td>
+          <td>${currentLang === "om" ? row.zoneOm : row.zoneEn}</td>
+          <td>${currentLang === "om" ? row.typeOm : row.typeEn}</td>
+          <td>${currentLang === "om" ? row.statusOm : row.statusEn}</td>
+        </tr>
+      `).join("");
+    }
+
+    function filterUpdates(category, btnEl) {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      renderUpdates(category);
+    }
+
+    function renderVisuals() {
+      const container = document.getElementById("visuals-grid");
+      const labelSpeak = i18n[currentLang].speakBtn;
+      container.innerHTML = visualsData.map(v => {
+        const title = currentLang === "om" ? v.titleOm : v.titleEn;
+        const speechText = currentLang === "om" ? v.speechOm : v.speechEn;
+        return `
+          <article class="card">
+            <div class="visual-frame">
+              <div class="visual-stage" id="stage-${v.id}">
+                <img src="${v.photoSrc}" alt="${title}" onerror="fallbackToSvg('${v.id}')" />
+              </div>
+              <div class="visual-caption-bar">
+                <strong>${title}</strong>
+                <button type="button" class="speak-btn" onclick="speakVisual('${v.id}')">🔊 ${labelSpeak}</button>
+              </div>
+              <div class="speech-output" id="speech-${v.id}">${speechText}</div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function fallbackToSvg(id) {
+      const item = visualsData.find(v => v.id === id);
+      const stage = document.getElementById("stage-" + id);
+      if (item && stage) {
+        stage.innerHTML = item.svgMarkup;
+      }
+    }
+
+    function speakVisual(id) {
+      const item = visualsData.find(v => v.id === id);
+      if (!item) return;
+      const text = currentLang === "om" ? item.speechOm : item.speechEn;
+      const box = document.getElementById("speech-" + id);
+      if (box) {
+        box.textContent = text;
+        box.classList.add("active");
+      }
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = currentLang === "om" ? "om-ET" : "en-US";
+        window.speechSynthesis.speak(utter);
+      }
+    }
+
+    function renderCulture() {
+      const container = document.getElementById("culture-grid");
+      container.innerHTML = cultureData.map(item => `
+        <article class="card">
+          <div class="card-body">
+            <div>
+              <span class="badge">${currentLang === "om" ? item.badgeOm : item.badgeEn}</span>
+              <h4>${currentLang === "om" ? item.titleOm : item.titleEn}</h4>
+              <p>${currentLang === "om" ? item.descOm : item.descEn}</p>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function updateNetworkPill() {
+      const pill = document.getElementById("net-status");
+      if (!pill) return;
+      const online = navigator.onLine;
+      pill.classList.toggle("offline", !online);
+      pill.textContent = online
+        ? (currentLang === "om" ? "INTERNEETII QABA" : "ONLINE")
+        : (currentLang === "om" ? "OFFLINE (INTERNEETII MALE)" : "OFFLINE");
+    }
+
+    function renderAll() {
+      renderServices();
+      const activeFilterBtn = document.querySelector(".filter-btn.active");
+      let activeCategory = "all";
+      if (activeFilterBtn) {
+        if (activeFilterBtn.id === "filter-election") activeCategory = "election";
+        else if (activeFilterBtn.id === "filter-works") activeCategory = "works";
+        else if (activeFilterBtn.id === "filter-news") activeCategory = "news";
+      }
+      renderUpdates(activeCategory);
+      renderVisuals();
+      renderCulture();
+    }
+
+    window.addEventListener("online", updateNetworkPill);
+    window.addEventListener("offline", updateNetworkPill);
+    updateNetworkPill();
+    renderAll();
+  </script>
+</body>
+</html>
